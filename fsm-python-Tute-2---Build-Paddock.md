@@ -71,6 +71,28 @@ paddock =  Paddock(inputData=[ele_gird_input, nir_gird_input, red_gird_input], i
 
 The `id` input will help with identifying the output files.
 
+### Making NDVI form red and nir
+
+Often, we may want to mix the data from the layers that we have to create new layers. This is the case for creating ndvi from red and nir. In the python version, we can achieve this using the `mixProcessor`, one of the fsm processors. 
+
+```python
+NDVI = "ndvi"
+mix_config = MixConfig(
+                primary_layer=NIR,
+                secondary_layer=RED,
+                new_layer=NDVI,
+                func= lambda a, b: (a-b)/(a+b))
+mixProcessor([paddock], mix_config)
+```
+
+Note the lambda function. That's how you calculate the ndvi from red and nir. See [here](https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index)
+
+By calling the paddockLayersDict, we can see all out added paddock layers, including the ndvi.
+
+```python
+print(paddock.paddockLayersDict)
+```
+
 ## Lesson two - PaddockInput
 
 
