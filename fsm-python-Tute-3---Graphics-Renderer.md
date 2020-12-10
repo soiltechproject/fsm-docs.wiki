@@ -7,6 +7,17 @@ In this tutorial, we will create images of elevation, NDVI and elevation. This t
 ## Lesson one - Svg + Bounding box
 
 
+In this lesson, we will learn about the "buildResult" and how to use it to create images. Generally, the tools and processors will produce build results as their outputs and they can cover a range of output information, including sample locations and layer data.
+
+We can convert a paddock to a PaddockBuildResult using the paddockToPaddockBuildResult function:
+
+```python
+from fsm.utils.paddockConverters import paddockToPaddockBuildResult
+p_br = paddockToPaddockBuildResult(paddock)
+```
+
+The paddock br includes
+
 ```python
 from fsm.models.gradients import farmSoilMappingGradients
 
@@ -18,7 +29,13 @@ graphics_config = GradientConfig(
     output_format=GradientConfig.OutputFormat.SVG,
     fit_to_data=True)
 
-p_br = paddockToPaddockBuildResult(paddock)
+```
+
+GraphicsRenderer
+
+```python
+from fsm.graphicsRenderer import GraphicsRenderer
+
 gr = GraphicsRenderer([p_br])
 gr.build(graphics_config) 
 ```
