@@ -1,0 +1,66 @@
+# Tute 1 - Instilation
+
+## Pre-instillation (Debian/Ubuntu)
+
+The fsm-python package is based on Apache Spark (PySpark) and is designed to process big data using parallel computing. Therefore, you will need to install Spark to use the fsm tools
+
+You can install Apache Spark form the [official download page](https://www.apache.org/dyn/closer.lua/spark/spark-3.0.1/spark-3.0.1-bin-hadoop2.7.tgz)
+
+```
+curl -O https://www.strategylions.com.au/mirror/spark/spark-3.0.1/spark-3.0.1-bin-hadoop2.7.tgz 
+```
+
+Unzip and move to `/opt/spark`
+
+```
+tar xvf spark-3.0.1-bin-hadoop2.7.tgz
+sudo mv spark-3.0.1-bin-hadoop2.7 /opt/spark
+```
+
+Add Spark to your Environment variables:
+
+Eg: for linux
+
+```
+echo '#Add Spark to PATH' >> $HOME/.bashrc && \
+echo 'export SPARK_HOME=/opt/spark' >> $HOME/.bashrc && \
+echo 'export PATH=$PATH:$SPARK_HOME/bin:$SPARK_HOME/bin' >> $HOME/.bashrc && \
+echo 'export PYSPARK_PYTHON=python3' >> $HOME/.bashrc && \
+source ~/.bashrc
+```
+
+## Install
+
+You can install easily with pip.
+
+Make sure your public ssh key has been added to this repo, then:
+
+*Note: to add your key, contact kip.crossing@gmail.com*
+
+```
+pip install git+ssh://git@github.com/soiltechproject/fsm-python.git
+```
+
+---
+
+## Setting up nodes (optional)
+
+Start a standalone master server:
+
+```
+ start-master.sh 
+```
+
+Will return the location of a log file. You can look there for find out the URL of your master server.
+
+```
+start-slave.sh spark://ubuntu:7077
+```
+
+*Tip* You can stop master and slave spark running via:
+```
+$ SPARK_HOME/sbin/stop-slave.sh
+$ SPARK_HOME/sbin/stop-master.sh
+```
+
+You can then use these nodes when configuring your spark application SparkContext
