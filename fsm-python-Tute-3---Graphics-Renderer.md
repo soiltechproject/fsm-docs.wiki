@@ -30,7 +30,7 @@ gr = GraphicsRenderer(p_brs)
 ### GradientConfig
 
 
-To run each tool, we use the `.build()` method which takes a corresponding config object. Here we will learn about the GradientConfig and how to adjust the settings to get the desired result. The graident config has the following inputs
+To run each tool, we use the `.build()` method which takes a corresponding config object. Here we will learn about the `GradientConfig` and how to adjust the settings to get the desired result. The graident config has the following inputs
 
    - `attribute`: str - name of the `Layer` in the paddock
    - `gradient`: Gradient - the type of color graident to use
@@ -50,8 +50,7 @@ graphics_config = GradientConfig(
     fit_to_data=True)
 
 ```
-
-GraphicsRenderer
+Finally, we run the `GraphicsRenderer` using the `.build` method.
 
 ```python
 gr.build(graphics_config) 
