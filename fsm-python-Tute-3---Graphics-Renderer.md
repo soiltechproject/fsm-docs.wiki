@@ -1,11 +1,10 @@
 # Generating Images and viewing Grid Data
 
-Often, is it important to allow the user to view the grid data in context of the paddocks. This will allow the user to make decisions about what layers to data in in the tools. For instance, if there is not much variation in the elevation, the user may decide not to use that layer as it is unlikely to provide any utility to the analysis. 
+Often, it is important to allow the user to view the grid data in the context of the paddocks. This will allow the user to make decisions about what layers to data in the tools. For instance, if there is not much variation in the elevation, the user may decide not to use that layer as it is unlikely to provide any utility to the analysis. 
 
-In this tutorial, we will create images of elevation, NDVI and elevation. This tutorial follows on from the previous tutorial where we learnt how to make a paddock.
+In this tutorial, we will create images of NDVI and elevation. This tutorial follows on from the previous tutorial where we learnt how to make a paddock.
 
 ## Lesson one - Svg + Bounding box
-
 
 In this lesson, we will learn about the "buildResult" and how to use it to create images. Generally, the tools and processors will produce build results as their outputs and they can cover a range of output information, including sample locations and layer data.
 
