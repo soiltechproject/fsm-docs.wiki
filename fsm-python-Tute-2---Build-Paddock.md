@@ -115,6 +115,8 @@ print(paddock.paddockLayersDict)
 
 ## Lesson two - PaddockInput
 
+*Note: example files are not included fot this lession*
+
 There may be cases where you don't want to use the GridInput object to import your raster data. For instance, you may have files that are already aligned to the grid that you want, and therefore the output images should also be aligned your desired grid. In this case, you should use a `PaddockInput`.
 
 `PaddockInput`s take a `.tif` file. In the case that you have `null` values in you `.tif` file, these values will be ignored and the boundary around the non `null` values will be estimated on your behalf. 
@@ -123,7 +125,7 @@ There may be cases where you don't want to use the GridInput object to import yo
 from fsm.models.paddock import Paddock, PaddockInput, inputFileTypes
 
 paddock_layer = PaddockInput(uid=ATTRIBUTE, measurementType="ndvi", inputFile=tFile, inputFileType=inputFileTypes.TIFF)
-paddock = Paddock(inputData=[paddock_layer], id=PADDOCK)```
+paddock = Paddock(inputData=[paddock_layer], id=PADDOCK)
 ```
 
 Because the data does not need to be interpolated to a new grid, the processing required is a lot less for `PaddockInput` as compared to `GridInput`. 
@@ -132,6 +134,8 @@ Because the data does not need to be interpolated to a new grid, the processing 
 ## Lesson three - Point Data
 
 ### PointAttribute
+
+*Note: this will be used in a later lession*
 
 The first step in adding point data to your paddock is creating `PointAttribute` for each `PointDataset`. A point attribute represents a measured attribute from a soil sample. 
 
