@@ -131,12 +131,39 @@ Because the data does not need to be interpolated to a new grid, the processing 
 
 ## Lesson three - Point Data
 
+### PointAttribute
+
+The first step in adding point data to your paddock is creating `PointAttribute` for each `PointDataset`. A point attribute represents a measured attribute from a soil sample. 
+
+attribute: str - The attribute name. eg "clay"
+value: Union[float, str] - the numerical value. eg 21
+units: Optional[str] - measurement unite. eg %
+notes: Optional[str] - any notes. eg "indirectly measured"
+
+Usage:
+
+```python
+pa = PointAttribute("clay", 20, "%")
+```
+
+### PointDataset
+
+Once you have put all of your attributes into a list, you may create your `PointDataset`. This represents a soil sample that was taken at a `date`, `depthRange` (in cm), and `location` (lat, lon).
+
+Usage:
+
+```python
+from datetime import datetime
+pd = PointDataset(id=3, attributes=[pa1, pa2, pa3, pa4, pa5], location=(-23.6757, 133.8915), depthRange=(0, 10), date=datetime(2021,01,12))
+```
+
+### Full example
+
 ```python
 from fsm.models.paddock import Paddock, PointAttribute, PointDataset
+from datetime import datetime
 
 attributes5 = [PointAttribute("clay",20), PointAttribute("sand",40), PointAttribute("silt",40)]
-
 pd5 = PointDataset(id=3, attributes=attributes5, location=location, depthRange=depths, date=date)
-
 Paddock(inputData=PaddockInputList, id=paddock_id, soilPointDataArray=[pd1,pd2,pd3,pd4,pd5])
 ```
