@@ -55,18 +55,38 @@ from fsm.models.boundary import Boundary
 # Boundary([[lon,lat],[lon,lat],[lon,lat],[lon,lat],[lon,lat]], bbox)
 ```
 
-Or we can use a helper. Eg for `.shp` files:
+**Or** we can use a helper. 
 
 ```python
+from fsm.helpers.shp_converter import shpToBoundaries
+
 shpFileName = "paddock_b.shp"
 sFile = os.path.join(input_dir, shpFileName)
-boundary: Boundary = shpToBoundary(sFile)
+boundaries = shpToBoundaries(sFile)
+```
+
+For `.geojson` files:
+
+```python
+from fsm.helpers.geojson_converter import geojsonToBoundaries
+
+fileName = "paddocks.json"
+gFile = os.path.join(input_dir, fileName)
+boundaries = geojsonToBoundaries(file = gFile)
 ```
 
 Finally, we can create our paddock:
 
 ```python
 paddock =  Paddock(inputData=[ele_gird_input, nir_gird_input, red_gird_input], id="myPaddock", bounds=boundary)
+```
+
+If you have paddock information in your geojson file, you may want to consider:
+
+```python
+from fsm.helpers.geojson_converter import geojsonToPaddocks
+
+paddocks = geojsonToPaddocks(file = gFile, inputData=[nir_gird_input, red_gird_input, ele_gird_input])
 ```
 
 The `id` input will help with identifying the output files.
