@@ -83,6 +83,10 @@ sc = SparkContext.getOrCreate(conf)
 print(sc.uiWebUrl)
 ```
 
+To learn more about how to confugure your spark context, see:
+
+[https://spark.apache.org/docs/latest/configuration.html](https://spark.apache.org/docs/latest/configuration.html)
+
 ## Deploy
 
 To deploy to the cloud, you can use a program such as [flintrock](https://github.com/nchammas/flintrock)
