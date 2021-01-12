@@ -64,3 +64,21 @@ $ SPARK_HOME/sbin/stop-master.sh
 ```
 
 You can then use these nodes when configuring your spark application SparkContext
+
+## Configure spark application
+
+When starting your new FSM based application, you SHOULD configure your spark context. This will tell the application where and how to deploy.
+
+For example, to run locally: 
+
+```python
+from pyspark import SparkContext, SparkConf
+from pyspark.serializers import MarshalSerializer
+conf = SparkConf().setMaster("local[*]") \
+                .setAppName("FarmSoilMapping")\
+                .set("serializer", MarshalSerializer)\
+                .set("spark.scheduler.mode", "FAIR")
+sc = SparkContext.getOrCreate(conf)
+ 
+print(sc.uiWebUrl)
+```
