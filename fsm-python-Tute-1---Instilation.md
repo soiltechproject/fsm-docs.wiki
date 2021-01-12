@@ -89,4 +89,4 @@ To learn more about how to confugure your spark context, see:
 
 ## Deploy
 
-To deploy to the cloud, you can use a program such as [flintrock](https://github.com/nchammas/flintrock)
+When it's time to deploy to the cloud, you can use a program such as [flintrock](https://github.com/nchammas/flintrock)
