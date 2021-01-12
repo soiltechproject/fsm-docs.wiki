@@ -32,11 +32,11 @@ gr = GraphicsRenderer(p_brs)
 
 To run each tool, we use the `.build()` method which takes a corresponding config object. Here we will learn about the GradientConfig and how to adjust the settings to get the desired result. The graident config has the following inputs
 
-   - attribute: str - name of the `Layer` in the paddock
-   - gradient: Gradient - the type of color graident to use
-   - output_dir: str - where to save the file
-   - output_format: GraphicsConfig.OutputFormat - either png or svg
-   - fit_to_data: bool = field(default=False) - if `True` the graident will be stretched to fit the range of the values
+   - `attribute`: str - name of the `Layer` in the paddock
+   - `gradient`: Gradient - the type of color graident to use
+   - `output_dir`: str - where to save the file
+   - `output_format`: GraphicsConfig.OutputFormat - either png or svg
+   - `fit_to_data`: bool = field(default=False) - if `True` the graident will be stretched to fit the range of the values
 
 ```python
 from fsm.models.gradients import farmSoilMappingGradients
