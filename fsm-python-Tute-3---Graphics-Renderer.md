@@ -59,7 +59,7 @@ gr.build(graphics_config)
 To provide a user with meaningful data, you will need some metadata about the output. This can be found in the `stats` property of the `buildResult`s. The stats object includes:
 
 ```python
-# Take one be for instance
+# Take one br for instance
 br = p_brs[0].buildResults[0]
 
 br.stats.max #attribute value
