@@ -55,3 +55,34 @@ Finally, we run the `GraphicsRenderer` using the `.build` method.
 ```python
 gr.build(graphics_config) 
 ```
+
+### Additional information 
+
+To provide a user with meaningful data, you will need some metadata about the output. This can be found in the `stats` property of the `buildResult`s. The stats object includes:
+
+```python
+br.stats.max #attribute value
+br.stats.min #attribute value
+br.stats.max_lat
+br.stats.min_lat
+br.stats.max_lon
+br.stats.min_lon
+```
+
+From this metadata, you can create your bounding box and provide the user with range information.
+
+You may also want to get the colors of the value ranges:
+
+**RGB**
+
+```python
+grad.get(br.stats.max)
+grad.get(br.stats.min)
+```
+
+**HEX**
+
+```python
+grad.get_hex(br.stats.max)
+grad.get_hex(br.stats.min)
+```
