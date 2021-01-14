@@ -62,6 +62,9 @@ To provide a user with meaningful data, you will need some metadata about the ou
 # Take one br for instance
 br = p_brs[0].buildResults[0]
 
+br.paddock_id
+br.uid
+
 br.stats.max #attribute value
 br.stats.min #attribute value
 br.stats.max_lat
