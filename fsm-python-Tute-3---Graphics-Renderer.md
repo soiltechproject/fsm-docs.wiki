@@ -4,8 +4,6 @@ Often, it is important to allow the user to view the grid data in the context of
 
 In this tutorial, we will create images of NDVI and elevation. This tutorial follows on from the previous tutorial where we learnt how to make a paddock.
 
-## Lesson one - Svg + Bounding box
-
 ### buildResult
 
 In this lesson, we will learn about the "buildResult" and how to use it to create images. Generally, the tools and processors will produce build results as their outputs and they can cover a range of output information, including sample locations and layer data. The `buildResult`s are used by the `GraphicsRenderer` tool to produce images. 
