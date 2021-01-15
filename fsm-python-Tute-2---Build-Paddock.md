@@ -171,3 +171,14 @@ attributes5 = [PointAttribute("clay",20), PointAttribute("sand",40), PointAttrib
 pd5 = PointDataset(id=3, attributes=attributes5, location=location, depthRange=depths, date=date)
 Paddock(inputData=PaddockInputList, id=paddock_id, soilPointDataArray=[pd1,pd2,pd3,pd4,pd5])
 ```
+
+Note: for this tute, you can easily import your samples to PointDatasets like
+
+```python
+from fsm.sampleLocation import SampleLocationRecommender
+
+sample_file = "samples.json"
+sample_path = os.path.join(input_dir, sample_file)
+
+point_datasets = geojsonToPointDatasets(sample_path)
+```
