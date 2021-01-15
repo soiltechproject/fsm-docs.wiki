@@ -49,4 +49,4 @@ points_config = PointsConfig(
     output_dir="path/to/output/location"
 )
 
-gr.build(point
+gr.build(points_config) 
