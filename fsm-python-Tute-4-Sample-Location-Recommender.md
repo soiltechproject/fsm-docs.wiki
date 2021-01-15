@@ -39,7 +39,7 @@ sample_zones_config = SampleConfig(clhcConfig=clhc_cfg)
 slr = SampleLocationRecommender(paddocks=paddocks)
 br_list = slr.build(config=sample_zones_config)
 ```
-This will output a list of `buildResult`s with `len(pbr_list) == 1`. You can then use the `GraphicsRenderer` to create a `.csv` file:
+This will output a list of `buildResult`s with `len(pbr_list) == 1` with a `LocationBuildResult`. You can then use the `GraphicsRenderer` to create a `.csv` file:
 
 ```python
 gr = GraphicsRenderer(br_list)
@@ -50,6 +50,7 @@ points_config = PointsConfig(
 )
 
 gr.build(points_config) 
+```
 
 ### Creating 'potential management' zones
 
