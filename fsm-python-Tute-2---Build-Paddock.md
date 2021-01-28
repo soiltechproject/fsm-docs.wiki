@@ -2,8 +2,6 @@
 
 In this tutorial, we will focus on building our paddock. The Paddock object is a core part of using the farm soil mapping tools as it will contain all the information to perform the various types of analysis. As shown below, the paddock is made up of 3 components. A boundary, grids and point data. 
 
-<img src="https://github.com/soiltechproject/fsm-docs/blob/master/tute-assets/paddock.png" width="500">
-
 ## Lesson one - GridInput
 
 Before creating your paddocks, you will need to prepare your datasets using the GridInput object. This can be done with any type of measurements such as elevation or gamma radiometric readings. When using the GridInput object the fsm-tools will align the gird to a pre-defined specification (lat/lon spacings and point of origin). This ensures that all the paddock layers are aligned and for processing. 
