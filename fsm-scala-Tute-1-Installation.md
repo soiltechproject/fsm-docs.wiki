@@ -17,7 +17,7 @@ This is an open source project built in Scala using SBT. There are a few ways of
 
 ### Scala Multi Project Setup
 To include this project as a submodule within an SBT multi-project setup.
-* Copy/clone the source code under your project's root directory. We recommend placing it under a **modules* folder on your root.
+* Copy/clone the source code under your project's root directory. We recommend placing it under a *modules* folder on your root.
 * Add the sub-project in your build.sbt file
 
 ```scala
