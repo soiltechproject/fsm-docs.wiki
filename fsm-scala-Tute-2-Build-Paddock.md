@@ -48,3 +48,15 @@ val paddocks = paddockJson.toArray().flatMap{
         None
     }
 ```
+
+---
+
+
+### *Sample Align Processor:*
+Sample Align takes loaded samples and aligns them to a paddock's data grid.
+
+Example:
+```scala
+sampleAlignRes = new SampleAlignProcessor().build(paddocks)
+```
+
