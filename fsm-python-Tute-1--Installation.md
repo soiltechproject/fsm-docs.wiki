@@ -89,6 +89,7 @@ When starting your new FSM based application, you SHOULD configure your spark co
 For example, to run locally: 
 
 ```python
+import fsm
 from pyspark import SparkContext, SparkConf
 from pyspark.serializers import MarshalSerializer
 conf = SparkConf().setMaster("local[*]") \
