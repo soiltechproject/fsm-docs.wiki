@@ -29,6 +29,23 @@ echo 'export PYSPARK_PYTHON=python3' >> $HOME/.bashrc && \
 source ~/.bashrc
 ```
 
+You can check that pySpark is installed by running:
+
+```shell
+$ pyspark
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /__ / .__/\_,_/_/ /_/\_\   version 3.0.0
+      /_/
+
+Using Python version 3.8.5 (default, Jul 28 2020 12:59:40)
+SparkSession available as 'spark'.
+>>> sc
+<SparkContext master=local[*] appName=PySparkShell>
+```
+
 ## Install
 
 You can install easily with pip.
