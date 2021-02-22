@@ -7,7 +7,7 @@ The fsm-python package is based on Apache Spark (PySpark) and is designed to pro
 You can install Apache Spark form the [official download page](https://www.apache.org/dyn/closer.lua/spark/spark-3.0.1/spark-3.0.1-bin-hadoop2.7.tgz)
 
 ```
-curl -O https://www.strategylions.com.au/mirror/spark/spark-3.0.1/spark-3.0.1-bin-hadoop2.7.tgz 
+curl -O https://downloads.apache.org/spark/spark-3.0.2/spark-3.0.2-bin-hadoop2.7.tgz
 ```
 
 Unzip and move to `/opt/spark`
