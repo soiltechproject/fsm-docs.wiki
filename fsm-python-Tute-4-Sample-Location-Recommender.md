@@ -82,7 +82,7 @@ graphics_config = GradientConfig(
     attribute="Zones",
     gradient=grad,
     output_dir="path/to/output/location",
-    output_format=GradientConfig.OutputFormat.SVG,
+    output_format=GradientConfig.OutputFormat.PNG,
     fit_to_data=True)
 
 gr = GraphicsRenderer(br_list)
