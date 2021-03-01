@@ -58,6 +58,14 @@ Make sure your public ssh key has been added to this repo, then:
 pip install git+ssh://git@github.com/soiltechproject/fsm-python.git
 ```
 
+## upgrade
+
+To get the latest version:
+
+```
+pip install --upgrade git+ssh://git@github.com/soiltechproject/fsm-python.git
+```
+
 ---
 
 ## Setting up nodes (optional)
