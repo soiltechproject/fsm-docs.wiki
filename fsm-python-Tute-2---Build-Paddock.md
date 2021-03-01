@@ -167,10 +167,20 @@ from datetime import datetime
 
 attributes5 = [PointAttribute("clay",20), PointAttribute("sand",40), PointAttribute("silt",40)]
 pd5 = PointDataset(id=3, attributes=attributes5, location=location, depthRange=depths, date=date)
-Paddock(inputData=PaddockInputList, id=paddock_id, soilPointDataArray=[pd1,pd2,pd3,pd4,pd5])
+
+persist_dir = "/path/to/persist_dir"
+
+Paddock(
+    inputData=PaddockInputList, 
+    id=paddock_id, 
+    soilPointDataArray=[pd1,pd2,pd3,pd4,pd5],
+    persistDir=persist_dir
+)
 ```
 
-Note: for this tute, you can easily import your samples to PointDatasets like
+*Note:* the `persistDir` input will allow you to persist grid aligned data. This can be helpful for future processing as aligning data to the grid can take a long time or use a lot of memory. 
+
+For this tute, you can easily import your samples to PointDatasets like
 
 ```python
 from fsm.sampleLocation import SampleLocationRecommender
