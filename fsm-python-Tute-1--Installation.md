@@ -13,8 +13,8 @@ curl -O https://downloads.apache.org/spark/spark-3.1.1/spark-3.1.1-bin-hadoop2.7
 Unzip and move to `/opt/spark`
 
 ```
-tar xvf spark-3.0.1-bin-hadoop2.7.tgz
-sudo mv spark-3.0.1-bin-hadoop2.7 /opt/spark
+tar xvf spark-3.1.1-bin-hadoop2.7.tgz
+sudo mv spark-3.1.1-bin-hadoop2.7 /opt/spark
 ```
 
 Add Spark to your Environment variables:
