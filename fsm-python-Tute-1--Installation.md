@@ -1,4 +1,4 @@
-# Tute 1 - Instilation
+# Tute 1 - Installation
 
 ## Pre-instillation (Debian/Ubuntu)
 
@@ -7,7 +7,7 @@ The fsm-python package is based on Apache Spark (PySpark) and is designed to pro
 You can install Apache Spark form the [official download page](https://www.apache.org/dyn/closer.lua/spark/spark-3.0.1/spark-3.0.1-bin-hadoop2.7.tgz)
 
 ```
-curl -O https://downloads.apache.org/spark/spark-3.0.2/spark-3.0.2-bin-hadoop2.7.tgz
+curl -O https://downloads.apache.org/spark/spark-3.1.1/spark-3.1.1-bin-hadoop2.7.tgz
 ```
 
 Unzip and move to `/opt/spark`
@@ -48,7 +48,7 @@ SparkSession available as 'spark'.
 
 ## Install
 
-You can install easily with pip.
+You can install it easily with pip.
 
 Make sure your public ssh key has been added to this repo, then:
 
@@ -109,7 +109,7 @@ sc = SparkContext.getOrCreate(conf)
 print(sc.uiWebUrl)
 ```
 
-To learn more about how to confugure your spark context, see:
+To learn more about how to configure your spark context, see:
 
 [https://spark.apache.org/docs/latest/configuration.html](https://spark.apache.org/docs/latest/configuration.html)
 
