@@ -10,6 +10,7 @@ If your paddocks have been persisted, it's easy to make a texture map. Just be s
 from fsm.processors.textureProcessor import textureProcessor
 from fsm.models.gradients import farmSoilMappingGradients
 from fsm.graphicsRenderer import GraphicsRenderer
+from fsm.configs import GraphicsConfig, TextureZonerConfig
 
 txz = TextureZonerConfig(SAND, CLAY, depth_range=(0, 20))
 
