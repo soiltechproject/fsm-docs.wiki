@@ -21,7 +21,7 @@ from fsm.models.paddock import GridInput, Paddock, inputFileTypes
 ELEVATION = "Elevation"
 ele_tif = "dem.tif"
 ele_file = os.path.join(input_dir, ele_tif)
-ele_gird_input = GridInput(uid=ELEVATION, measurementType="elevation", inputFile=ele_file, inputFileType=inputFileTypes.TIFF)
+ele_gird_input = GridInput(uid=ELEVATION, measurementType="elevation", inputFile=ele_file)
 ```
 
 Note that we have also supplied:
@@ -37,12 +37,12 @@ Lets add a few more paddock layers using `GridInput`:
 NIR = "nir"
 nir_tif = "nir.tif"
 nir_file = os.path.join(input_dir, nir_tif)
-nir_gird_input = GridInput(uid=NIR, measurementType="ndvi", inputFile=nir_file, inputFileType=inputFileTypes.TIFF)
+nir_gird_input = GridInput(uid=NIR, measurementType="ndvi", inputFile=nir_file)
 
 RED = "red"
 red_tif = "red.tif"
 red_file = os.path.join(input_dir, red_tif)
-red_gird_input = GridInput(uid=RED, measurementType="ndvi", inputFile=red_file, inputFileType=inputFileTypes.TIFF)
+red_gird_input = GridInput(uid=RED, measurementType="ndvi", inputFile=red_file)
 ``` 
 
 Next we need to create a boundary. We can do this directly by using the `Boundary` object:
@@ -89,6 +89,9 @@ paddocks = geojsonToPaddocks(file = gFile, inputData=[nir_gird_input, red_gird_i
 
 The `id` input will help with identifying the output files.
 
+
+*Be sure to check that the boundaries have been loaded properly with the helpers.*
+
 ### Making NDVI form red and nir
 
 Often, we may want to mix the data from the layers that we have to create new layers. This is the case for creating ndvi from red and nir. In the python version, we can achieve this using the `mixProcessor`, one of the fsm processors. 
@@ -111,29 +114,11 @@ By calling the paddockLayersDict, we can see all out added paddock layers, inclu
 print(paddock.paddockLayersDict)
 ```
 
-## Lesson two - PaddockInput
-
-*Note: example files are not included fot this lession*
-
-There may be cases where you don't want to use the GridInput object to import your raster data. For instance, you may have files that are already aligned to the grid that you want, and therefore the output images should also be aligned your desired grid. In this case, you should use a `PaddockInput`.
-
-`PaddockInput`s take a `.tif` file. In the case that you have `null` values in you `.tif` file, these values will be ignored and the boundary around the non `null` values will be estimated on your behalf. 
-
-```python
-from fsm.models.paddock import Paddock, PaddockInput, inputFileTypes
-
-paddock_layer = PaddockInput(uid=ATTRIBUTE, measurementType="ndvi", inputFile=tFile, inputFileType=inputFileTypes.TIFF)
-paddock = Paddock(inputData=[paddock_layer], id=PADDOCK)
-```
-
-Because the data does not need to be interpolated to a new grid, the processing required is a lot less for `PaddockInput` as compared to `GridInput`. 
-
-
 ## Lesson three - Point Data
 
 ### PointAttribute
 
-*Note: this will be used in a later lession*
+*Note: this will be used in a later lesson*
 
 The first step in adding point data to your paddock is creating `PointAttribute` for each `PointDataset`. A point attribute represents a measured attribute from a soil sample. 
 
