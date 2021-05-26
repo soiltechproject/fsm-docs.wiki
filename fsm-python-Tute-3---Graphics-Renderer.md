@@ -28,12 +28,11 @@ gr = GraphicsRenderer(p_brs)
 ### GradientConfig
 
 
-To run each tool, we use the `.build()` method which takes a corresponding config object. Here we will learn about the `GradientConfig` and how to adjust the settings to get the desired result. The graident config has the following inputs
+To run each tool, we use the `.build()` method which takes a corresponding config object. Here we will learn about the `GradientConfig` and how to adjust the settings to get the desired result. The gradient config has the following inputs
 
    - `attribute`: str - name of the `Layer` in the paddock
    - `gradient`: Gradient - the type of color graident to use
    - `output_dir`: str - where to save the file
-   - `output_format`: GraphicsConfig.OutputFormat - either png or svg
    - `fit_to_data`: bool = field(default=False) - if `True` the graident will be stretched to fit the range of the values
 
 ```python
@@ -44,7 +43,6 @@ graphics_config = GradientConfig(
     attribute=NDVI,
     gradient=grad,
     output_dir="./tests/temp",
-    output_format=GradientConfig.OutputFormat.SVG,
     fit_to_data=True)
 
 ```
@@ -90,3 +88,17 @@ grad.get(br.stats.min)
 grad.get_hex(br.stats.max)
 grad.get_hex(br.stats.min)
 ```
+
+#### Outputs
+
+This will output the following dirs and files:
+- [name]
+  - boundary geojson files
+  - [method]
+    - geojson
+    - svg
+    - png
+    - npy (for numpy)
+    - colors json
+    - stats json
+    - error geojson(s) *-if applicable-* 
