@@ -1,3 +1,5 @@
+# Creating Texture Zones
+
 In this tutorial, we will make texture zones using the `textureProcessor`.
 
 This processor uses **sand** and **clay** attributes to create texture zones based on the Australian texture triangle. 
