@@ -67,15 +67,8 @@ graphics_config = GradientConfig(
     attribute=TEST_ATTRIBUTE,
     gradient=grad,
     output_dir="path/to/output/location",
-    output_format=GradientConfig.OutputFormat.SVG,
     fit_to_data=True)
 
 gr = GraphicsRenderer(build_results)
 gr.build(graphics_config)
 ```
-
-This will producs four images per paddock corrisponding the the `BuildsResults` in the `PaddockBuildResults`, for example:
-Paddock 2_clay_krig.svg
-Paddock 2_clay_regression.svg
-Paddock 2_clay_regress_krig.svg
-Paddock 2_clay_residual_krig.svg
