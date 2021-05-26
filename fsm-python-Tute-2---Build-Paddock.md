@@ -76,8 +76,19 @@ boundaries = geojsonToBoundaries(file = gFile)
 Finally, we can create our paddock:
 
 ```python
-paddock =  Paddock(inputData=[ele_gird_input, nir_gird_input, red_gird_input], id="myPaddock", bounds=boundary)
+    p = Paddock(
+        inputData=[],
+        id=f"paddock_{i}",
+        bounds=b,
+        lightning=True,
+        persistDir=persist_dir,
+    )
+
+
+paddock =  Paddock(inputData=[ele_gird_input, nir_gird_input, red_gird_input], id="myPaddock", bounds=boundary, persistDir=persist_dir)
 ```
+
+**Note:** `persistDir` will persist the processed data for faster access in future tasks.
 
 If you have paddock information in your geojson file, you may want to consider:
 
