@@ -149,6 +149,8 @@ Where `paddocks` is a `List[Paddock]`.
 
 The **PaddockLayer**s in the `paddock_layers_list` will, by default, have the `method`: `"regression_residual"`
 
+*Note:* the first run may take some time to align the grids; depending on the size of the paddocks and the orientation of the grid data.
+
 ### Render Graphics
 
 First, you will need to create a config dict. 
