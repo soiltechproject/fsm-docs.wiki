@@ -1,0 +1,214 @@
+# fsm-lite
+
+This evolution of the Farm soil Mapping tools has some significant changes from the previous evolution.
+
+These changes include:
+- moving away form Apache Spark to make instillation and easy and OS independent
+- moving away form Apache Spark to so in-memory processing is faster
+- Python UI chances so they are more pythonic
+- Python UI changes to allow for greater flexibility in processing choices
+- caching layers with netcdf4
+
+Therefore you SHOULD be careful when swapping between the different evolutions.
+
+## Install
+
+You may need to install wheel to install from github
+
+```
+pip install wheel
+```
+
+Install the FSM package
+
+```
+pip install git+ssh://git@github.com/Open-Source-Agriculture/fsm-lite.git
+```
+
+---
+
+## Usage
+
+### Building the Paddocks
+
+In this tutorial, we will focus on building our paddock. The Paddock object is a core part of using the farm soil mapping tools as it will contain all the information to perform the various types of analysis. As shown below, the paddock is made up of 3 components. A boundary, grids and point data. 
+
+### GridInput
+
+Before creating your paddocks, you will need to prepare your datasets using the GridInput object. This can be done with any type of measurements such as elevation or gamma radiometric readings. When using the GridInput object the fsm-tools will align the gird to a pre-defined specification (lat/lon spacings and point of origin). This ensures that all the paddock layers are aligned and for processing. 
+
+To start, we can prepare the `GridInput` for the elevation layer. This is the `dem.tif` file. 
+
+```python
+from fsm import GridInput
+
+ELEVATION = "elevation"
+tiff_file_elevation = "/data/elevation.tif"
+gi_elevation = GridInput(name=ELEVATION, file=tiff_file_elevation)
+```
+
+Note that we have also supplied:
+
+- `name` the name of the layer
+- `file` the location of the tif file 
+
+Lets add another paddock layer using `GridInput`:
+
+```python
+GAMMA_TH = "gamma_th"
+tiff_file_gamma_th = "data/gamma_th.tif"
+gi_gamma_th = GridInput(name=GAMMA_TH, file=tiff_file_gamma_th, crs_code=4236)
+``` 
+
+Note, you can also pass in a crs_code if the tiff is user-defined
+
+
+Finally, we can create our paddock:
+
+```python
+from fsm import Paddock
+Paddock(id=f"my_paddock", boundary=boundary, grid_inputs=[gi_elevation, gi_gamma_th], cache_dir="cache")
+```
+
+**Note:** `cache_dir` will persist the processed data for faster access in future tasks. This MUST be set in this version
+
+The boundary is a [shapely](https://shapely.readthedocs.io/en/stable/manual.html) `Polygon`.
+
+
+### Point Data
+
+#### PointAttribute
+
+
+The first step in adding point data to your paddock is creating `PointAttribute` for each `PointDataset`. A point attribute represents a measured attribute from a soil sample. 
+
+attribute: str - The attribute name. eg "clay"
+value: float - the numerical value. eg 21.0
+
+Usage:
+
+```python
+from fsm import PointAttribute
+
+CLAY = "clay"
+pa = PointAttribute(CLAY, 20)
+```
+
+#### PointDataset
+
+Once you have put all of your attributes into a list, you may create your `PointDataset`. This represents a soil sample that was taken at a `date`, `depths` (upper and lower), and `location` (lat, lon).
+
+Usage:
+
+```python
+from fsm import PointDataset
+from datetime import datetime
+
+pd = PointDataset(attributes=[pa1, pa2, pa3, pa4, pa5], location=(-23.6757, 133.8915), depths=(0, 10), date=datetime(2021,01,12))
+```
+
+---
+
+## The Tools
+
+### Soil Mapper
+
+To user the `soil_mapper` tool, you MUST use an `attribute` that is the name of a set of `PointAttribute`s. 
+
+Further, the `PointDataset`s will be orginised into groups with the same location, these groupe should have continious depth ranges. for example; (0, 10), (10, 30), (30, 60), (60, 100).
+
+You will need to create a config dict to run the `soil_mapper` tool. You must include the following
+
+```python
+from fsm import soil_mapper
+
+mapper_config = dict(
+    attribute=CLAY, 
+    depths=(0, 30), 
+    layers=[
+        dict(name=ELEVATION),
+        dict(name=GAMMA_TH),
+        ], 
+    cache_dir="cache"
+    )
+```
+
+Where:
+- `depths` is the desired depth range.
+- `layers`: **List[Dict]** is the names of the `PaddockLayer`s in dict form
+- `cache_dir` dir to cache processed data.
+
+
+Run the `soil_mapper`
+
+```python
+paddock_layers_list = soil_mapper(paddocks, mapper_config)
+```
+
+Where `paddocks` is a `List[Paddock]`.
+
+The **PaddockLayer**s in the `paddock_layers_list` will, by default, have the `method`: `"regression_residual"`
+
+### Render Graphics
+
+First, you will need to create a config dict. 
+
+```python
+graphics_config = dict(
+    layer=dict(name=CLAY, method="regression_residual", depths=(0, 30)),
+    cache_dir="cache", 
+    fit_to_data=True, 
+    output_dir="outputs"
+    )
+```
+
+Where:
+- `fit_to_data` specified whether to fit the color gradient to the data or not
+- `output_dir` the directory to save the data (sub dirs will be created in this one)
+
+Choose an appropriate  color gradient:
+
+```python
+from fsm.models.gradients import FSMGradients
+grad = FSMGradients.TRACE
+```
+
+And run the `graphics_renderer`
+
+```python
+graphics_renderer(paddocks, grad, graphics_config)
+```
+
+### grid_aligner
+
+You may want to see your `PaddockLayers`s that were made form the `GridInput`s. You can align them using the 'grid_aligner':
+
+```python
+from fsm.processors import grid_aligner
+
+layer_names = [ELEVATION, GAMMA_K]
+grid_aligner(paddocks, layer_names)
+```
+
+And then render them:
+
+```python
+graphics_config = dict(
+    layer = dict(name=ELEVATION),
+    cache_dir="cache", 
+    fit_to_data=True, 
+    output_dir="outputs"
+    )
+grad = FSMGradients.ELEVATION
+graphics_renderer(paddocks, grad, graphics_config)
+
+
+graphics_config = dict(
+    layer = dict(name=GAMMA_K),
+    cache_dir="cache", 
+    fit_to_data=True, 
+    output_dir="outputs"
+    )
+grad = FSMGradients.GAMMA_K
+graphics_renderer(paddocks, grad, graphics_config)
+```
