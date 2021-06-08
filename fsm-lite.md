@@ -9,7 +9,7 @@ These changes include:
 - Python UI changes to allow for greater flexibility in processing choices
 - caching layers with netcdf4
 
-Therefore you SHOULD be careful when swapping between the different evolutions.
+Therefore you SHOULD be careful when swapping between the different evolutions (use virtual environments).
 
 ## Install
 
@@ -113,9 +113,9 @@ pd = PointDataset(attributes=[pa1, pa2, pa3, pa4, pa5], location=(-23.6757, 133.
 
 ### Soil Mapper
 
-To user the `soil_mapper` tool, you MUST use an `attribute` that is the name of a set of `PointAttribute`s. 
+To use the `soil_mapper` tool, you MUST use an `attribute` that is the name of a set of `PointAttribute`s. 
 
-Further, the `PointDataset`s will be orginised into groups with the same location, these groupe should have continious depth ranges. for example; (0, 10), (10, 30), (30, 60), (60, 100).
+Further, the `PointDataset`s will be organized into groups with the same location, these groups should have continuous depth ranges. for example; (0, 10), (10, 30), (30, 60), (60, 100).
 
 You will need to create a config dict to run the `soil_mapper` tool. You must include the following
 
@@ -213,4 +213,34 @@ graphics_config = dict(
     )
 grad = FSMGradients.GAMMA_K
 graphics_renderer(paddocks, grad, graphics_config)
+```
+
+
+### mix_processor
+
+If you need to mix layers together, you can do this by using the `mix_processor`.
+
+Like before, create you config dict:
+
+```python
+NDVI = "ndvi"
+mix_config = dict(
+    name = NDVI,
+    layers=[
+        dict(name=RED), 
+        dict(name=NIR),
+    ],
+    cache_dir="cache",
+    func = lambda red, nir: (nir-red)/(nir+red),
+)
+```
+
+*Note:* The number of params in the `func` MUST be the same as the number of layers. 
+
+You can now run the `mix_processor`:
+
+```python
+from fsm.processors import mix_processor
+
+mix_layers = mix_processor(paddocks, mix_config)
 ```
