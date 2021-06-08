@@ -290,7 +290,7 @@ In order to process the graphics, run:
 graphics_config = dict(
     layer = dict(name=AWC, method="regression_residual", depths=DEPTHS),
     cache_dir="cache", 
-    fit_to_data=False, 
+    fit_to_data=True, 
     output_dir="outputs"
     )
 grad = FSMGradients.AWC
