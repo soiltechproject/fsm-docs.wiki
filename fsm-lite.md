@@ -196,8 +196,8 @@ You may want to see your `PaddockLayers`s that were made form the `GridInput`s. 
 ```python
 from fsm.processors import grid_aligner
 
-layer_names = [ELEVATION, GAMMA_K]
-grid_aligner(paddocks, layer_names)
+layers=[dict(name=ELEVATION), dict(name=GAMMA_K)]
+grid_aligner(paddocks, layers)
 ```
 
 And then render them:
