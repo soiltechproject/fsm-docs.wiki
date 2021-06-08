@@ -281,3 +281,21 @@ awc_layers = awc_processor(paddocks, awc_config)
 ```
 
 *Note:* that in this case we included a `method` and `depths` in the layer(s) dict. This is so that the processor points to the correct layer in the `cache_dir` as there may be multiple **depths** and **methods**.
+
+The AWC `method` and `depths` will be the same as the `sand` layer. 
+
+In order to process the graphics, run:
+
+```python
+graphics_config = dict(
+    layer = dict(name=AWC, method="regression_residual", depths=DEPTHS),
+    cache_dir="cache", 
+    fit_to_data=False, 
+    output_dir="outputs"
+    )
+grad = FSMGradients.AWC
+
+graphics_renderer(paddocks, grad, graphics_config)
+```
+
+*Note:* We have a color grad for the AWC `FSMGradients.AWC`
