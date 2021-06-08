@@ -25,6 +25,14 @@ Install the FSM package
 pip install git+ssh://git@github.com/Open-Source-Agriculture/fsm-lite.git
 ```
 
+#### Upgrade
+
+To upgrade to the latest version add `-U`:
+
+```
+pip install git+ssh://git@github.com/Open-Source-Agriculture/fsm-lite.git -U
+```
+
 ---
 
 ## Usage
