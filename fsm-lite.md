@@ -252,3 +252,32 @@ from fsm.processors import mix_processor
 
 mix_layers = mix_processor(paddocks, mix_config)
 ```
+
+### AWC
+
+Based on the Available Water Capacity (AWC) pedotransfer function, the AWC may be estimated.
+
+When setting up your config dict, you MUST include, at minimum, `sand` and `clay`.
+
+You can also include:
+- `oc` for an organic carbon layer
+- `bd` for a bulk density layer
+- `cec` for a CEC layer
+
+```python
+from fsm.processors import awc_processor
+
+AWC = "awc"
+
+awc_config = dict(
+    name=AWC,
+    sand = dict(name=SAND, method="regression_residual", depths=DEPTHS),
+    clay = dict(name=CLAY, method="regression_residual", depths=DEPTHS),
+    oc = dict(name=OC, method="regression_residual", depths=DEPTHS),
+    cache_dir="cache", 
+    )
+
+awc_layers = awc_processor(paddocks, awc_config)
+```
+
+*Note:* that in this case we included a `method` and `depths` in the layer(s) dict. This is so that the processor points to the correct layer in the `cache_dir` as there may be multiple **depths** and **methods**.
