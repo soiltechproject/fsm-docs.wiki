@@ -83,6 +83,32 @@ Paddock(id=f"my_paddock", boundary=boundary, grid_inputs=[gi_elevation, gi_gamma
 The boundary is a [shapely](https://shapely.readthedocs.io/en/stable/manual.html) `Polygon`.
 
 
+### CSVInput
+
+
+This is an example of preparing data using `CSVInput`.
+
+Similar to GridInput, include a `name` and a `file`; but you must also include the indexes of `lat_col`, `lon_col` and `value_col`.
+
+```python
+from fsm import Paddock, CSVInput
+
+
+YIELD = "yield"
+yield_file = data_dir + "yield.csv"
+csv_i_yield = CSVInput(name=YIELD, file=yield_file,  lat_col=1, lon_col=0, value_col=20)
+
+paddocks = [
+    Paddock(
+        id=f"paddock{i}", 
+        boundary=b, 
+        csv_inputs=[csv_i_yield], 
+        cache_dir="cache", 
+        soil_point_data_array = spd_2019) 
+    for i, b in enumerate(boundaries)]
+
+```
+
 ### Point Data
 
 #### PointAttribute
@@ -196,7 +222,7 @@ You may want to see your `PaddockLayers`s that were made form the `GridInput`s. 
 ```python
 from fsm.processors import grid_aligner
 
-layers=[dict(name=ELEVATION), dict(name=GAMMA_K)]
+layers=[dict(name=ELEVATION), dict(name=GAMMA_K), dict(name=YIELD)]
 grid_aligner(paddocks, layers)
 ```
 
@@ -253,6 +279,8 @@ from fsm.processors import mix_processor
 mix_layers = mix_processor(paddocks, mix_config)
 ```
 
+---
+
 ### AWC
 
 Based on the Available Water Capacity (AWC) pedotransfer function, the AWC may be estimated.
@@ -282,6 +310,8 @@ awc_layers = awc_processor(paddocks, awc_config)
 
 *Note:* that in this case we included a `method` and `depths` in the layer(s) dict. This is so that the processor points to the correct layer in the `cache_dir` as there may be multiple **depths** and **methods**.
 
+---
+
 The AWC `method` and `depths` will be the same as the `sand` layer. 
 
 In order to process the graphics, run:
@@ -299,6 +329,9 @@ graphics_renderer(paddocks, grad, graphics_config)
 ```
 
 *Note:* We have a color grad for the AWC `FSMGradients.AWC`
+
+
+---
 
 ### Texture Processor
 
@@ -332,3 +365,39 @@ grad = FSMGradients.TEXTURE_ZONES
 
 graphics_renderer(paddocks, grad, graphics_config)
 ```
+
+---
+
+## Change Log
+
+#### 0.0.6
+
+- Patch: 2 geojson outputs
+- realign param for grid_aligner
+- Feature: texture_processor
+- Texture color pallette: `FSMGradients.TEXTURE_ZONES`
+- graphics_renderer to handel Zones
+- BREAKING CHANGE: now use `from fsm import graphics_renderer`
+- Some internal refactoring
+
+#### 0.0.5
+
+- Feature: CSVInput - for reading unstructured csv lat, lon data
+- Patch: geojson outputs
+- Enhancement: Splint to sort depths
+
+#### 0.0.4
+
+- Feature: error geojsons output files
+
+#### 0.0.3
+
+- Feature: awc_processor - for calculating the Available Water Capacity
+
+#### 0.0.2
+
+- Typing fixes
+- Bug: Fix render bug when no locations exits on layers
+- Feature: mix_processor - for mixing layers
+
+
