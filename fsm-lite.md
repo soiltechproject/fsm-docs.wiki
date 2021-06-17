@@ -299,3 +299,36 @@ graphics_renderer(paddocks, grad, graphics_config)
 ```
 
 *Note:* We have a color grad for the AWC `FSMGradients.AWC`
+
+### Texture Processor
+
+You can use sand, clay and silt layers to create a soil texture zone map:
+
+```python
+from fsm.processors import texture_processor
+
+TEXTURES = "Textures"
+
+texture_config = dict(
+    name=TEXTURES,
+    sand = dict(name=SAND, method="regression_residual", depths=DEPTHS),
+    clay = dict(name=CLAY, method="regression_residual", depths=DEPTHS),
+    silt = dict(name=SILT, method="regression_residual", depths=DEPTHS),
+    cache_dir="cache", 
+    )
+
+texture_layers = texture_processor(paddocks, texture_config)
+```
+
+and to render the zone maps use `FSMGradients.TEXTURE_ZONES`.
+
+```python
+graphics_config = dict(
+    layer=dict(name=TEXTURES, method="regression_residual", depths=DEPTHS),
+    cache_dir="cache", 
+    output_dir="outputs"
+    )
+grad = FSMGradients.TEXTURE_ZONES
+
+graphics_renderer(paddocks, grad, graphics_config)
+```
